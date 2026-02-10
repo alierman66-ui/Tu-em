@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Bizim Hikâyemiz ☀️</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    color:#fff;
+}
+
+.container{
+    max-width:420px;
+    margin:auto;
+    padding:20px;
+}
+
+/* GALERİ */
+.gallery{
+    display:flex;
+    overflow-x:auto;
+    gap:15px;
+    padding-bottom:15px;
+}
+
+.gallery img{
+    height:220px;
+    border-radius:15px;
+    flex-shrink:0;
+}
+
+.first-photo{
+    position:relative;
+}
+
+.first-photo span{
+    position:absolute;
+    bottom:10px;
+    left:10px;
+    background:rgba(0,0,0,0.6);
+    padding:6px 10px;
+    border-radius:10px;
+    font-size:12px;
+}
+
+/* WHATSAPP */
+.chat{
+    background:#ece5dd;
+    border-radius:15px;
+    padding:15px;
+    color:#000;
+}
+
+.msg{
+    background:#dcf8c6;
+    padding:10px 12px;
+    border-radius:10px;
+    margin-bottom:10px;
+    font-size:14px;
+    line-height:1.5;
+}
+
+/* GERİ SAYIM */
+.countdown{
+    text-align:center;
+    margin-top:20px;
+    font-size:18px;
+}
+
+.sun{
+    text-align:center;
+    font-size:24px;
+    margin:10px 0;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="sun">☀️ ☀️ ☀️</div>
+
+<!-- GALERİ -->
+<div class="gallery">
+    <div class="first-photo">
+        <img src="images/ilk.jpg">
+        <span>Her şeyin başladığı an – ilk fotoğrafımız ☀️</span>
+    </div>
+    <img src="images/2.jpg">
+    <img src="images/3.jpg">
+    <img src="images/4.jpg">
+    <img src="images/5.jpg">
+    <img src="images/6.jpg">
+    <img src="images/7.jpg">
+    <img src="images/8.jpg">
+    <img src="images/9.jpg">
+</div>
+
+<div class="sun">☀️</div>
+
+<!-- WHATSAPP MESAJ -->
+<div class="chat">
+<div class="msg">
+Aşkım seni bu dünyada her şeyden çok seviyorum. Seninle tanışmış olmak benim için en değerli hazine.
+</div>
+
+<div class="msg">
+İlk günaydın mesajını aldığımdaki mutluluğu tarif edemem. İlk telefonla konuştuğumuzda, ilk buluştuğumuzda, ilk sarıldığımızda hiç bitmesin istedim.
+</div>
+
+<div class="msg">
+Sonsuza kadar seninle olmak istedim. Ve öyle olacak; arada ufak ufak atışsak da bunlar ilişkimizi daha da güçlendiriyor.
+</div>
+
+<div class="msg">
+Seni asla ne olursa olsun bırakmayacağım. İyi ki yanımdasın, aramızda kilometreler olsa da. İyi ki benimlesin.
+</div>
+
+<div class="msg">
+Günümüz kutlu olsun.<br>
+<strong>SENİ ÇOOOOOOK SEVİYORUM SEVGİLİMMMM</strong> ☀️
+</div>
+
+<div class="msg">
+Keşke yanında olsam kollarıma alsam, uzun uzun sarılsak, koklaşsak. O günlerini bildiğim için bir geri sayım koydum.
+</div>
+
+<div class="msg">
+Hangi tarih en yakın bilemediğim için doğum gününe tarihledim; nasıl olsa o gün beraber kutlayacağız :)
+</div>
+</div>
+
+<!-- GERİ SAYIM -->
+<div class="countdown">
+☀️ Doğum gününe kalan süre ☀️
+<div id="timer"></div>
+</div>
+
+</div>
+
+<script>
+function countdown(){
+    const target = new Date(new Date().getFullYear(),10,10);
+    const now = new Date();
+    if(now > target){
+        target.setFullYear(target.getFullYear()+1);
+    }
+    const diff = target - now;
+
+    const d = Math.floor(diff / (1000*60*60*24));
+    const h = Math.floor((diff / (1000*60*60)) % 24);
+    const m = Math.floor((diff / (1000*60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("timer").innerHTML =
+    `${d} gün ${h} saat ${m} dakika ${s} saniye`;
+}
+
+setInterval(countdown,1000);
+countdown();
+</script>
+
+</body>
+</html>
